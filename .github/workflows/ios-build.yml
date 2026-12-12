@@ -1,0 +1,15 @@
+name: Build iOS (simulatore, senza firma)
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compila per simulatore iOS
+        run: |
+          xcodebuild -project ios/ClassificaAI.xcodeproj -scheme ClassificaAI \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
